@@ -101,8 +101,6 @@ h4 small { font-size: .95rem; font-weight: 400; color: var(--soft); }
 .list { margin-top: .75rem; }
 .list li { display: grid; padding-block: .8rem; border-top: 1px solid var(--line); }
 .list strong { font-weight: 600; }
-.aside { margin-top: 3rem; padding: 1.5rem; background: var(--band); border-radius: 4px; }
-.aside p { margin-top: .25rem; }
 
 .contact { background: var(--deep); color: #f3f7f8; }
 .mail { display: inline-block; margin-top: 1.25rem; font-size: clamp(1.35rem, 5.5vw, 3rem); font-weight: 700; line-height: 1.2; color: var(--bright); overflow-wrap: anywhere; }
