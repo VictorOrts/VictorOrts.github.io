@@ -1,58 +1,24 @@
-/*!
-    * Start Bootstrap - Agency v6.0.3 (https://startbootstrap.com/theme/agency)
-    * Copyright 2013-2020 Start Bootstrap
-    * Licensed under MIT (https://github.com/StartBootstrap/startbootstrap-agency/blob/master/LICENSE)
-*/
+// Resalta los proyectos en los que se usó la versión de Java elegida.
+(function () {
+    var buttons = document.querySelectorAll(".versions button");
+    var projects = document.querySelectorAll(".project");
+    var status = document.querySelector(".rail-status");
 
+    buttons.forEach(function (button) {
+        button.addEventListener("click", function () {
+            var active = button.getAttribute("aria-pressed") !== "true";
+            var version = button.dataset.v;
+            var names = [];
 
-    (function ($) {
-    "use strict"; // Start of use strict
-
-    // Smooth scrolling using jQuery easing
-    $('a.js-scroll-trigger[href*="#"]:not([href="#"])').click(function () {
-        if (
-            location.pathname.replace(/^\//, "") ==
-                this.pathname.replace(/^\//, "") &&
-            location.hostname == this.hostname
-        ) {
-            var target = $(this.hash);
-            target = target.length
-                ? target
-                : $("[name=" + this.hash.slice(1) + "]");
-            if (target.length) {
-                $("html, body").animate(
-                    {
-                        scrollTop: target.offset().top - 72,
-                    },
-                    1000,
-                    "easeInOutExpo"
-                );
-                return false;
-            }
-        }
+            buttons.forEach(function (b) {
+                b.setAttribute("aria-pressed", String(active && b === button));
+            });
+            projects.forEach(function (project) {
+                var match = project.dataset.java.split(" ").indexOf(version) !== -1;
+                project.classList.toggle("off", active && !match);
+                if (match) names.push(project.dataset.name);
+            });
+            status.textContent = active ? "Java " + version + ": " + names.join(", ") : "";
+        });
     });
-
-    // Closes responsive menu when a scroll trigger link is clicked
-    $(".js-scroll-trigger").click(function () {
-        $(".navbar-collapse").collapse("hide");
-    });
-
-    // Activate scrollspy to add active class to navbar items on scroll
-    $("body").scrollspy({
-        target: "#mainNav",
-        offset: 74,
-    });
-
-    // Collapse Navbar
-    var navbarCollapse = function () {
-        if ($("#mainNav").offset().top > 100) {
-            $("#mainNav").addClass("navbar-shrink");
-        } else {
-            $("#mainNav").removeClass("navbar-shrink");
-        }
-    };
-    // Collapse now if page is not at top
-    navbarCollapse();
-    // Collapse the navbar when page is scrolled
-    $(window).scroll(navbarCollapse);
-})(jQuery); // End of use strict
+})();
